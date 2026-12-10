@@ -29,3 +29,11 @@ generate_timeout_minutes: 180
 
 ## 验证
 - 运行阶段启动 milvus 并执行 tests/test.sh（首次启动等待时间较长）。
+
+<!-- oe-app-note:auto:2.6.0/24.03-lts-sp2 -->
+## 自动沉淀：2.6.0 / 24.03-lts-sp2
+
+- 2026-12 起 dl.min.io 的所有 MinIO 社区二进制（含 latest 与 archive 固定 RELEASE）均返回 410 Gone，不能再下载；MinIO 必须在 builder 阶段用 `GOBIN=/usr/local/bin CGO_ENABLED=0 go install github.com/minio/minio@RELEASE.<...>` 从源码构建，再 COPY 到运行阶段。
+- Milvus v2.6.0 的 go.mod 已是 `go 1.24.4`，Go 必须显式装 1.24.4；1.24.2 会让 GOTOOLCHAIN 联网拉取，离线构建失败。
+- 官方 builder 与 scripts/install_deps.sh 使用 Go 1.24.4 / Rust 1.83 / Conan 1.64.1，预装 Rust 应直接对齐 1.83 以省去重复升级。
+<!-- /oe-app-note:auto -->
