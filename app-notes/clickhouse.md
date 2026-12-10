@@ -56,3 +56,9 @@ ClickHouse 官方 release 的 .rpm 在 openEuler 24.03-lts-sp4 基础镜像里�
 
 Upstream `docker/server/` at a stable tag uses `Dockerfile.ubuntu` (not `Dockerfile`) and installs via single-binary/deb; it adds no build-time preheat step beyond the single-binary `clickhouse install` path already used here. `docker/server/entrypoint.sh` at the tag is byte-identical to this repo's entrypoint.sh, so no entrypoint change is needed on patch bumps. Helper scripts config.xml/entrypoint.sh carry no version/tag/URL constants. On openEuler 24.03-lts-sp4, `clickhouse install` from the common-static tgz creates the `clickhouse` user (uid/gid 999 on this base) and all dirs; the inline RCPC ldapr patch and the amd64/arm64 tgz URL pattern both remain valid across 26.11.x patch releases.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.11.15.10/24.03-lts-sp4 -->
+## 自动沉淀：26.11.15.10 / 24.03-lts-sp4
+
+Running `docker build --network host` in this environment makes the `yum install sudo shadow wget` step finish in ~13s; without host networking the same step spent ~30min slowly pulling OS/EPOL/debuginfo/source metadata. Upstream `docker/server/Dockerfile.ubuntu` at v26.11.15.10-stable still uses the single-binary `clickhouse install` path and `docker/server/entrypoint.sh` is byte-identical (sha256 1078918...) to this repo's entrypoint.sh, so no helper changes are needed on this patch bump.
+<!-- /oe-app-note:auto -->
