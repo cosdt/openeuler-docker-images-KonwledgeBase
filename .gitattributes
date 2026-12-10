@@ -1,0 +1,6 @@
+# 换行符与编码锁定
+#
+# 知识库以 Markdown 与 YAML 为主，统一 LF，避免 Windows 检出后整文件 diff。
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
