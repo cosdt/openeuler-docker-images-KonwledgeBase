@@ -57,3 +57,9 @@ openjdk 版本目录名用 '.' 分隔（如 28.25），而 java --version 运行
 - 从 tag/commit tarball 构建时显式传 `--with-version-build=M --with-version-pre=ea --without-version-opt` 即可得到 `N-ea+M`；spec.gmk 的版本归一化 sed 应使用 `${VERSION#*.}`，不要硬编码 build 号。
 - 16 核/30GB 下从零 `docker build` 全量源码构建约 5 分钟。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:29.2/24.03-lts-sp4 -->
+## 自动沉淀：29.2 / 24.03-lts-sp4
+
+`jdk-29+2` 是 annotated tag，GitHub archive URL 应使用 `git ls-remote --tags` 的 peeled commit（`^{}` 行）`2359686efa884fe20e1d0414d442252c1158811f`，不要用 tag 对象哈希。该版本 `make/conf/version-numbers.conf` 的 `DEFAULT_ACCEPTABLE_BOOT_VERSIONS="27 28 29"`，boot JDK 27 GA 仍可用；`--with-version-build=2 --with-version-pre=ea --without-version-opt` 加 spec.gmk 版本归一化后得到 `29-ea+2`。该版本 `early_access/jdk29/2` 已有 x64/aarch64 EA 二进制，但源码构建仍可稳定产出同版本，约 15–20 分钟。
+<!-- /oe-app-note:auto -->
