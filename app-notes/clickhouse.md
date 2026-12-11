@@ -62,3 +62,12 @@ Upstream `docker/server/` at a stable tag uses `Dockerfile.ubuntu` (not `Dockerf
 
 Running `docker build --network host` in this environment makes the `yum install sudo shadow wget` step finish in ~13s; without host networking the same step spent ~30min slowly pulling OS/EPOL/debuginfo/source metadata. Upstream `docker/server/Dockerfile.ubuntu` at v26.11.15.10-stable still uses the single-binary `clickhouse install` path and `docker/server/entrypoint.sh` is byte-identical (sha256 1078918...) to this repo's entrypoint.sh, so no helper changes are needed on this patch bump.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.11.16.15/24.03-lts-sp4 -->
+## 自动沉淀：26.11.16.15 / 24.03-lts-sp4
+
+- v26.11.16.15-stable 仍提供 clickhouse-{common-static,server,client}-<ver>-{amd64,arm64}.tgz 全套产物（HTTP 200），旧单二进制安装路径无需改动。
+- 上游 docker/server/entrypoint.sh 在该 tag 与本仓库 entrypoint.sh 仍逐字节相同（sha256 1078918...），补丁版本无需同步。
+- 上游 Dockerfile.ubuntu 新增的是 wget 重试封装，不是必需的构建预热步骤；openEuler 侧沿用现有 tgz + clickhouse install 即可。
+- 本环境 x86_64 从零 docker build 自检约 49s（yum 装 sudo/shadow/wget/patch 约 70s 单步），运行 2s 内 /ping 返回 Ok。
+<!-- /oe-app-note:auto -->
