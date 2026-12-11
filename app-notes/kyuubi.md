@@ -1,8 +1,10 @@
 <!-- oe-app-note:auto:1.13.0/24.03-lts-sp4 -->
 ## 自动沉淀：1.13.0 / 24.03-lts-sp4
 
-- Kyuubi 1.13.0 binary release bundles engine jars built against Spark 3.5.9; quick_start at tag v1.13.0 lists supported engines as Spark 3.5/4.0-4.3, so Spark must move with the Kyuubi version (3.4.x no longer works).
-- The 1.13.0 binary tarball's `conf/` ships only `*.template` files (no `kyuubi-env.sh`); appending `export` lines with `>>` creates it and still works.
-- Binary is compiled against Java 17 but runs fine on Temurin JRE 11; upstream docs list JRE 8/11/17.
-- Default frontend binds to the container hostname IP, so `localhost:10009` is not reachable (pre-existing); use `jdbc:hive2://<container-ip>:10009/`. Full clean build ~2.5 min; JRE download is the slowest step (~4 min on first fetch).
+## Kyuubi healthcheck pitfall
+
+- Port `10009` is the Thrift binary frontend and by default binds to the container hostname, not `localhost`; `curl -f http://localhost:10009/` can never succeed. Do not use an HTTP curl probe on 10009.
+- The reliable liveness/readiness check is the upstream `/opt/kyuubi/bin/kyuubi status` (returns 0 while the server pid is alive, <0.1s). Use it for `HEALTHCHECK`.
+- Kyuubi's REST frontend listens on `10099` (bound to hostname) and the Prometheus metrics HTTP server on `0.0.0.0:10019` (`/metrics` returns 200); these are alternatives but `kyuubi status` is the simplest and most stable.
+- The harness considers the container ready only when the image `HEALTHCHECK` reports `healthy`, so a broken probe fails the whole runtime stage even if the server started fine.
 <!-- /oe-app-note:auto -->
