@@ -9,5 +9,5 @@
 <!-- oe-app-note:auto:2.4.72/24.03-lts-sp4 -->
 ## 自动沉淀：2.4.72 / 24.03-lts-sp4
 
-2.4.72/24.03-lts-sp4 的 Dockerfile 与 2.4.71 完全一致，仅 ARG VERSION 变化，沿用 autoconf make gcc apr apr-devel apr-util-devel pcre-devel 依赖即可；https://archive.apache.org/dist/httpd/httpd-2.4.72.tar.gz 返回 200。`sed '/^DocumentRoot/a\ ... \n \' 追加 Directory 块时 GNU sed 会把 \n 展开为换行，生成配置有效（多出空白行无害）。该 tarball 未做 sha256/签名校验，属可加固项而非缺陷。
+archive.apache.org 为 httpd 每个 tarball 提供同名 .sha256/.sha512；可在 Dockerfile 中内联哈希并用 `echo "<hash> *httpd.tar.gz" | sha256sum -c -` 校验下载文件，无需额外拉取校验文件。
 <!-- /oe-app-note:auto -->
