@@ -71,3 +71,9 @@ Running `docker build --network host` in this environment makes the `yum install
 - 上游 Dockerfile.ubuntu 新增的是 wget 重试封装，不是必需的构建预热步骤；openEuler 侧沿用现有 tgz + clickhouse install 即可。
 - 本环境 x86_64 从零 docker build 自检约 49s（yum 装 sudo/shadow/wget/patch 约 70s 单步），运行 2s 内 /ping 返回 Ok。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.11.17.11/24.03-lts-sp4 -->
+## 自动沉淀：26.11.17.11 / 24.03-lts-sp4
+
+26.11.17.11 is another patch bump; official clickhouse-common-static-<ver>-{amd64,arm64}.tgz and client tgz all still 200, single-binary tgz + inline RCPC ldapr patch path needs no change. Upstream docker/server/entrypoint.sh at v26.11.17.11-stable remains byte-identical (sha256 1078918...) to repo copy; Dockerfile.ubuntu still uses single-binary install and adds no new build preheat (only a wget retry wrapper). Full `docker build --network host` self-check ~1m25s on x86_64; runtime /ping -> Ok and SELECT version() -> 26.11.17.11.
+<!-- /oe-app-note:auto -->
