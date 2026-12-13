@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:1.2.7/24.03-lts-sp4 -->
 ## 自动沉淀：1.2.7 / 24.03-lts-sp4
 
-sp4 Dockerfile 用 `make ... C_PLATFORM=-pthread` 覆盖 Makefile 默认 `-static -pthread`，不 sed，`git describe --tags` 干净返回 v1.2.7，`vina --version` 首行为 `AutoDock Vina v1.2.7`；tests/test.sh 顶部关于 `-mod` 的注释只对应 sp3 的 sed 流程，在 sp4 属无害分支。Python 绑定构建依赖 boost-devel/swig，setup.py 的 locate_boost 会命中 /usr/include 与 /usr/lib64（双架构）。
+补充可复用信息：上游 v1.2.7 release 直接提供 vina/vina_split 的 linux_aarch64 与 linux_x86_64 预编译产物，可作为源码构建失败时的回退。openEuler 24.03-LTS-SP4 everything 仓库提供 boost-devel 1.83.0、swig 4.1.1、python3-devel 3.11.6、python3-numpy 1.24.3；Python 绑定走 SWIG，Extension 仅显式链接 boost_thread/serialization/filesystem/program_options，未依赖 boost-python3。sp4 未 sed Makefile，git describe 返回干净的 v1.2.7，test.sh 中 -mod 处理分支为 sp3 遗留但无害。
 <!-- /oe-app-note:auto -->
