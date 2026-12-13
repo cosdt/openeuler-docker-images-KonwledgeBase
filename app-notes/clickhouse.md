@@ -77,3 +77,9 @@ Running `docker build --network host` in this environment makes the `yum install
 
 26.11.17.11 is another patch bump; official clickhouse-common-static-<ver>-{amd64,arm64}.tgz and client tgz all still 200, single-binary tgz + inline RCPC ldapr patch path needs no change. Upstream docker/server/entrypoint.sh at v26.11.17.11-stable remains byte-identical (sha256 1078918...) to repo copy; Dockerfile.ubuntu still uses single-binary install and adds no new build preheat (only a wget retry wrapper). Full `docker build --network host` self-check ~1m25s on x86_64; runtime /ping -> Ok and SELECT version() -> 26.11.17.11.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.11.18.10/24.03-lts-sp4 -->
+## 自动沉淀：26.11.18.10 / 24.03-lts-sp4
+
+For 26.11.x patch bumps the tgz + single-binary `clickhouse install` path stays valid; base openeuler/openeuler:24.03-lts-sp4 already ships `/usr/bin/curl` and `/usr/bin/python3`, so only sudo/shadow/wget/patch need installing. Upstream docker/server/Dockerfile.ubuntu still only adds a wget retry wrapper (no new build preheat). In manual replay, never start `clickhouse-server` as root: it creates root-owned files under /var/log/clickhouse-server and /var/lib/clickhouse, then the real entrypoint (running as clickhouse) fails with access-denied; test via `/entrypoint.sh` directly.
+<!-- /oe-app-note:auto -->
