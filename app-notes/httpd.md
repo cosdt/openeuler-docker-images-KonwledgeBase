@@ -9,5 +9,5 @@
 <!-- oe-app-note:auto:2.4.72/24.03-lts-sp4 -->
 ## 自动沉淀：2.4.72 / 24.03-lts-sp4
 
-archive.apache.org 为 httpd 每个 tarball 提供同名 .sha256/.sha512；可在 Dockerfile 中内联哈希并用 `echo "<hash> *httpd.tar.gz" | sha256sum -c -` 校验下载文件，无需额外拉取校验文件。
+`Others/httpd/2.4.72/24.03-lts-sp4/Dockerfile` 内联的 sha256 `4eafe4aeb1066a1b070c50752524be8ab2a4fad82958148035bc0d05fcce1eb9` 已核对与 archive.apache.org 官方 `httpd-2.4.72.tar.gz.sha256` 完全一致；该 Dockerfile 相对 2.4.71 仅改 `ARG VERSION` 并在 curl 后新增 sha256 校验行，可作为后续升级对照基线。测试仍是 version-only，真实 HTTP 功能未被覆盖。
 <!-- /oe-app-note:auto -->
