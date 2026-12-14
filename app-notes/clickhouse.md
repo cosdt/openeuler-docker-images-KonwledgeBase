@@ -83,3 +83,9 @@ Running `docker build --network host` in this environment makes the `yum install
 
 For 26.11.x patch bumps the tgz + single-binary `clickhouse install` path stays valid; base openeuler/openeuler:24.03-lts-sp4 already ships `/usr/bin/curl` and `/usr/bin/python3`, so only sudo/shadow/wget/patch need installing. Upstream docker/server/Dockerfile.ubuntu still only adds a wget retry wrapper (no new build preheat). In manual replay, never start `clickhouse-server` as root: it creates root-owned files under /var/log/clickhouse-server and /var/lib/clickhouse, then the real entrypoint (running as clickhouse) fails with access-denied; test via `/entrypoint.sh` directly.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.11.19.9/24.03-lts-sp4 -->
+## 自动沉淀：26.11.19.9 / 24.03-lts-sp4
+
+At v26.11.19.9-stable upstream docker/server/entrypoint.sh is no longer byte-identical to the repo copy: it adds a runtime `raise_resource_limits` (ulimit) helper, which is optional and not needed for build/start, so the existing entrypoint can stay un-synced. The install RUN's trailing cleanup must use `&&` instead of `;`: with `;` the final `rm -rf` returns 0 even when the tgz download/install chain failed, so a plain `docker build` without `--build-arg TARGETARCH` silently produced a broken image (404 on `...-.tgz`) while reporting success.
+<!-- /oe-app-note:auto -->
