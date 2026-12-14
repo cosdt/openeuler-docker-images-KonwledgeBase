@@ -31,3 +31,13 @@ GitHub 固定 tag 归档（https://github.com/<org>/<repo>/archive/refs/tags/<ta
 - ThirdParty 使用 `OpenFOAM/ThirdParty-dev` 的 `version-14`；sourceforge 不存在 `v20260907` 目录（tarball 为 404），日期标签必须走 GitHub archive。
 - 目标版本 cavity 教程位于 `tutorials/legacy/incompressible/icoFoam/cavity/cavity`（非 legacy 路径不存在），tests/test.sh 路径对该 tag 正确。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:20261214/24.03-lts-sp4 -->
+## 自动沉淀：20261214 / 24.03-lts-sp4
+
+## 20261214 版本事实
+- 20261214 相对 20261113 在 `etc/`、`wmake/`、顶层 `Allwmake` 无构建系统变化，`etc/bashrc` 仍默认 `WM_PROJECT_VERSION=dev`，原有 sed 归一化必须保留。
+- ThirdParty 仍使用 `version-14`（sha256 与 20261113 一致）；GitHub 固定 tag 归档可用，无需 sourceforge。
+- 16 核下 `./Allwmake -j -k -s -q` 的完整编译层约 1302s；日志中 scotch/PT-Scotch `make ... Error 1 (ignored)`（esmumps 二进制/头文件缺失、include_stub 已存在）属正常的可选安装目标失败，`libscotch.so`/`libptscotch.so` 均生成，不是构建失败。
+- 上游 `etc/config.sh/settings` 原生处理 `aarch64 → linuxArm64`，并有 `wmake/rules/linuxArm64Gcc`，无需 ARM 源码补丁。
+<!-- /oe-app-note:auto -->
