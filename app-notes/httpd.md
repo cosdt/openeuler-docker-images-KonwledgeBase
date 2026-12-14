@@ -9,5 +9,5 @@
 <!-- oe-app-note:auto:2.4.72/24.03-lts-sp4 -->
 ## 自动沉淀：2.4.72 / 24.03-lts-sp4
 
-`Others/httpd/2.4.72/24.03-lts-sp4/Dockerfile` 内联的 sha256 `4eafe4aeb1066a1b070c50752524be8ab2a4fad82958148035bc0d05fcce1eb9` 已核对与 archive.apache.org 官方 `httpd-2.4.72.tar.gz.sha256` 完全一致；该 Dockerfile 相对 2.4.71 仅改 `ARG VERSION` 并在 curl 后新增 sha256 校验行，可作为后续升级对照基线。测试仍是 version-only，真实 HTTP 功能未被覆盖。
+httpd 2.4.72 无 ARM 源码级修改可提取：Dockerfile 内联 sed 仅修改安装后的 httpd.conf（运行时配置），不触及上游源码树，故 aarch64_patch 为 null。test_version 通过 `httpd -v` 输出中的 `Apache/2.4.72` 匹配，`/` 会被测试脚本拆分为独立 token，版本断言可稳定通过。
 <!-- /oe-app-note:auto -->
