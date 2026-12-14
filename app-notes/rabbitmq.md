@@ -18,3 +18,12 @@ app: rabbitmq
 
 ## 验证
 - `rabbitmq-server` 能启动、`rabbitmqctl status`；tests/test.sh 存在时以其为准。
+
+<!-- oe-app-note:auto:4.4.2/24.03-lts-sp4 -->
+## 自动沉淀：4.4.2 / 24.03-lts-sp4
+
+## 升级补充经验
+- 官方 `rabbitmq-server-generic-unix-<ver>.tar.xz` 与 `erlang-rpm` 的 `el9` 包对 4.4.x 各小版本格式不变，小版本升级通常只需改 `VERSION`；Erlang 27.3.4.19 可同时满足 4.4.1/4.4.2（OTP 27 家族），无需随小版本抬 Erlang。
+- 下载 erlang-rpm 时若用外层 `timeout` 截断会导致 rpm 不完整，`dnf install` 报 `Payload SHA256 ALT digest: BAD`；这是下载被截断而非包损坏，重新完整下载即可，不要改包源。
+- 完整 `docker build` 约数分钟（主要耗时在 el9 erlang rpm 依赖与 EPOL 元数据拉取）；构建后 `rabbitmqctl version` 应等于目标版本，`rabbitmq-diagnostics -q ping` 返回 `Ping succeeded` 即运行正常。
+<!-- /oe-app-note:auto -->
