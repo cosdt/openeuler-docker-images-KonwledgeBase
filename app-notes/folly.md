@@ -21,3 +21,13 @@ folly 升级经验（新增）：
 
 2026.12.07.00 相对上一版无构建面变化：folly-deps.cmake 未改，CMakeLists 变更均为测试（io/async/test -> io/async/testing、新增 rseq/mallctl 测试，BUILD_TESTS=OFF 不影响），folly/memcpy.S 仅 x86 AVX2 调优（__AVX2__ 守卫）不影响 aarch64。升级时可先比对 folly-deps.cmake 与 CMakeLists 是否触及依赖。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2026.12.14.00/24.03-lts-sp4 -->
+## 自动沉淀：2026.12.14.00 / 24.03-lts-sp4
+
+## 2026.12.14.00 构建要点
+
+- `cmake/folly-deps.cmake` 改为 `find_package(fmt 8 CONFIG)`，移除了 `Fmt MODULE` 回退；openEuler 24.03-LTS-SP4 的 `fmt-devel-8.1.1` 提供 `/usr/lib64/cmake/fmt/fmt-config.cmake`，可直接满足，无需额外安装或源码编译 fmt。
+- 该版本继续不安装 `liburing-devel`（SP4 liburing 2.4 不满足 ZCRX API），folly 自动关闭 io_uring 集成。
+- CMakeLists 的变动集中在测试目录重组（`logging/testing`、`synchronization/testing`、`folly_lang_pointer`/`folly_range` 新目标），`-DBUILD_TESTS=OFF` 下不影响构建。后续升级可优先比对 `cmake/folly-deps.cmake` 的 `find_package` 版本约束。
+<!-- /oe-app-note:auto -->
