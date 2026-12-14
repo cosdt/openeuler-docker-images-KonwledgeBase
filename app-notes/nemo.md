@@ -25,3 +25,9 @@ app: nemo
 - 现有 `dnf install` 依赖集已足够在 openEuler 24.03 LTS-SP4 上完成 x86_64 构建，未缺失包。
 - 运行时 `xvfb-run -a nemo --version` 输出 `nemo 6.8.6`，`--help` 含 `--version`/`--quit`，可作为升级验证。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:6.8.7/24.03-lts-sp4 -->
+## 自动沉淀：6.8.7 / 24.03-lts-sp4
+
+6.8.7 是稳定 tag（无 `-unstable` 后缀），相对 6.8.6 只更新 `meson.build` 版本号并修复 `nemo-centered-placement-grid.c` 的空图标处理，`meson_options.txt`、依赖下限和构建命令均未变；沿用 cinnamon-desktop 6.8.2 + xapp 3.4.4 可直接在 openEuler 24.03 LTS-SP4 上构建，`xvfb-run nemo --version` 输出 `nemo 6.8.7`。
+<!-- /oe-app-note:auto -->
