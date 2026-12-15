@@ -39,3 +39,9 @@ aarch64 上 `mvn clean install -Dmaven.test.skip=true` 全量构建约 13 分钟
 - 实测 `mvn spotless:apply` + `mvn clean install -Dmaven.test.skip=true` 约 10 分钟（x86_64），war 约 51MB。
 - tests/test.sh 以非 503 状态判定服务就绪；Jenkins 首次启动未初始化时返回 HTTP 403 即算通过，无需等待完整初始化。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2.595/24.03-lts-sp4 -->
+## 自动沉淀：2.595 / 24.03-lts-sp4
+
+2.595 上游仍无根目录 Dockerfile，构建命令与产物 `/jenkins/war/target/jenkins.war`（约 51MB）保持稳定；x86_64 全量 `docker build` 自检通过，`mvn spotless:apply` + `mvn clean install -Dmaven.test.skip=true` 约 10.6 分钟。注意 `tests/test.sh` 的 `http_get_status` 在端口不可达时 curl 返回 `000`，因只需 `!= 503` 而会被误判为服务就绪，服务端就绪判定不完全可靠。
+<!-- /oe-app-note:auto -->
