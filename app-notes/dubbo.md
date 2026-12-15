@@ -1,14 +1,7 @@
 <!-- oe-app-note:auto:3.3.8/24.03-lts-sp4 -->
 ## 自动沉淀：3.3.8 / 24.03-lts-sp4
 
-## 源码构建兜底经验（3.3.8）
-
-当目标版本 tag 存在但 Maven Central 无对应 `dubbo-bom` 时，运行期 `./mvnw` 必然 404 失败，必须在构建期落地本地仓库：
-
-- 只装 quickstart 真正需要的模块即可，比全量构建快很多：`-pl dubbo-distribution/dubbo-bom,dubbo-dependencies-bom,dubbo-spring-boot-project/dubbo-spring-boot-starters/{dubbo-spring-boot-starter,dubbo-nacos-spring-boot-starter,dubbo-zookeeper-curator5-spring-boot-starter} -am`，实测约 3 分钟、产出 75 个 dubbo jar。
-- 关闭无关检查避免 openEuler 上额外的插件/依赖失败：`-DskipTests -Dmaven.test.skip=true -Dcheckstyle.skip=true -Drat.skip=true -Dspotless.check.skip=true -Dmaven.javadoc.skip=true -Djacoco.skip=true`。
-- 构建过程会因缺 `git` 打印一些 `exec` 的 `[ERROR] Cannot run program "git"`，属于非致命日志，不影响构建成功。
-- 坑：dnf 安装 `maven`（3.6.3）会硬依赖 `java-1.8.0-devel`，把默认 `java` 切成 1.8，导致测试的 `java -version` 17 断言失败；必须 `ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk` 并把其 bin 前置到 PATH（`mvn`/`mvnw` 都认 JAVA_HOME）。
+从零 `docker build` 已完整跑通（约 11 分钟），dnf 的 Maven 3.6.3 足以构建所选 dubbo 模块（约 2.5 分钟、75 个 jar）。注意 `pom.xml.template` 必须把 `io.netty:netty-bom:4.2.15.Final` 放在 `dependencyManagement` 最前面；只调整 dubbo-bom 与 spring-boot-dependencies 的先后顺序并不能覆盖 Netty 版本。
 <!-- /oe-app-note:auto -->
 
 ## Dubbo 3.3.8 Triple 依赖 Netty 4.2.x（实测，2026-12-15）
