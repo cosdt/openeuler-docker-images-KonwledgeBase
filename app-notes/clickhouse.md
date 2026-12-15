@@ -89,3 +89,14 @@ For 26.11.x patch bumps the tgz + single-binary `clickhouse install` path stays 
 
 At v26.11.19.9-stable upstream docker/server/entrypoint.sh is no longer byte-identical to the repo copy: it adds a runtime `raise_resource_limits` (ulimit) helper, which is optional and not needed for build/start, so the existing entrypoint can stay un-synced. The install RUN's trailing cleanup must use `&&` instead of `;`: with `;` the final `rm -rf` returns 0 even when the tgz download/install chain failed, so a plain `docker build` without `--build-arg TARGETARCH` silently produced a broken image (404 on `...-.tgz`) while reporting success.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:27.1.1.1/24.03-lts-sp4 -->
+## 自动沉淀：27.1.1.1 / 24.03-lts-sp4
+
+## ClickHouse upgrade note
+
+- Version availability trap: a contract version may map to an upstream `-new` pre-release tag (e.g. `v27.1.1.1-new`) that carries only auto-generated source archives; `releases/expanded_assets/<tag>` lists no binary and `clickhouse-common-static-<ver>-<arch>.tgz` 404s on GitHub and packages.clickhouse.com. `-stable` tag + binaries appear only after CI promotion. Check `git ls-remote --tags` and expanded_assets before assuming the tgz path is downloadable.
+- When the exact artifact is absent, the tgz + `clickhouse install` + generic RCPC ldapr->ldar patch mechanics can still be validated by overriding `--build-arg VERSION=<newest released>` against the same Dockerfile.
+- At v27.1.1.1-new the upstream `docker/server/entrypoint.sh` grew to ~497 lines adding listen-all/password hardening (no version/tag/URL constants). It is a runtime script, not a build step, and remains optional; the repo copy still starts and passes /ping + SQL round-trip.
+- The aarch64.patch (patch_rcpc.py ELF scanner) is version-agnostic and needs no change across 27.1.x.
+<!-- /oe-app-note:auto -->
