@@ -1,7 +1,6 @@
 <!-- oe-app-note:auto:2.13.0/24.03-lts-sp4 -->
 ## 自动沉淀：2.13.0 / 24.03-lts-sp4
 
-- salmon 2.x 使用 cargo-dist 发布单一可执行文件，release 资产名为 `salmon-cli-<arch>-unknown-linux-gnu.tar.xz`，同时提供 `.sha256`；Linux 双架构（x86_64/aarch64）均有预编译包，可直接下载安装，无需源码编译。
-- `.sha256` 文件内容是 `hash *<filename>` 相对名，校验前必须先 `cd` 到 tar 包所在目录，否则 `sha256sum -c` 找不到文件。
-- 二进制内 `#[command(name = "salmon", version)]`，故 `salmon --version` 精确输出 `salmon <workspace version>`（如 `salmon 2.13.0`），测试可直接断言该字符串；tar 包内目录为 `salmon-cli-<arch>-unknown-linux-gnu/`，含 `salmon` 二进制与 `LICENSE`。
+- 该镜像构建完全依赖网络：`dnf install xz`(源很慢时可达 100s+) 与 GitHub release 资产下载。失败运行中出现过 x86_64 evidence 完全缺失（job 未产出报告）但 aarch64 通过的情况，通常不是 Dockerfile 缺陷；发布前可用 `--setopt=retries=5 --setopt=timeout=120` 和 `curl --retry-all-errors` 降低偶发网络失败概率。
+- 最终运行阶段不安装任何包，其 `autopilot: refresh dnf metadata` RUN 只是 harness 注入的空操作层（约 8MB），不影响功能。
 <!-- /oe-app-note:auto -->
