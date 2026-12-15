@@ -1,5 +1,12 @@
 <!-- oe-app-note:auto:3.3.8/24.03-lts-sp4 -->
 ## 自动沉淀：3.3.8 / 24.03-lts-sp4
 
-该镜像的 Dubbo 版本不是写死在下载地址里，而是由 `ARG VERSION` -> `ENV DUBBO_VERSION` -> `pom.xml.template` 的 `${DUBBO_VERSION}` 在运行期 envsubst 注入，因此升级通常只需改 `ARG VERSION`。注意 quickstart 自带的 `pom.xml` 不会被 Dockerfile 里的 `rm -f pom.xml` 删除（该命令在 /home 执行），实际是 entrypoint 用模板覆盖，属既有行为。重要坑：当目标版本只在 git 打了 tag 但未发布到 Maven Central 时（例如 3.3.8，`dubbo-bom:3.3.8` 在 Central/Aliyun/Apache 仓库均为 404），运行期 `./mvnw` 会因无法解析 BOM 而失败；遇到此类版本需先确认制品已发布，否则只能改为源码构建并 install 到本地 Maven 仓库。
+## 源码构建兜底经验（3.3.8）
+
+当目标版本 tag 存在但 Maven Central 无对应 `dubbo-bom` 时，运行期 `./mvnw` 必然 404 失败，必须在构建期落地本地仓库：
+
+- 只装 quickstart 真正需要的模块即可，比全量构建快很多：`-pl dubbo-distribution/dubbo-bom,dubbo-dependencies-bom,dubbo-spring-boot-project/dubbo-spring-boot-starters/{dubbo-spring-boot-starter,dubbo-nacos-spring-boot-starter,dubbo-zookeeper-curator5-spring-boot-starter} -am`，实测约 3 分钟、产出 75 个 dubbo jar。
+- 关闭无关检查避免 openEuler 上额外的插件/依赖失败：`-DskipTests -Dmaven.test.skip=true -Dcheckstyle.skip=true -Drat.skip=true -Dspotless.check.skip=true -Dmaven.javadoc.skip=true -Djacoco.skip=true`。
+- 构建过程会因缺 `git` 打印一些 `exec` 的 `[ERROR] Cannot run program "git"`，属于非致命日志，不影响构建成功。
+- 坑：dnf 安装 `maven`（3.6.3）会硬依赖 `java-1.8.0-devel`，把默认 `java` 切成 1.8，导致测试的 `java -version` 17 断言失败；必须 `ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk` 并把其 bin 前置到 PATH（`mvn`/`mvnw` 都认 JAVA_HOME）。
 <!-- /oe-app-note:auto -->
