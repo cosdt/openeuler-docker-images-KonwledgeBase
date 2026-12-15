@@ -93,10 +93,8 @@ At v26.11.19.9-stable upstream docker/server/entrypoint.sh is no longer byte-ide
 <!-- oe-app-note:auto:27.1.1.1/24.03-lts-sp4 -->
 ## 自动沉淀：27.1.1.1 / 24.03-lts-sp4
 
-## ClickHouse upgrade note
+## ClickHouse `-new` 预发布 tag 不可构建（重要）
 
-- Version availability trap: a contract version may map to an upstream `-new` pre-release tag (e.g. `v27.1.1.1-new`) that carries only auto-generated source archives; `releases/expanded_assets/<tag>` lists no binary and `clickhouse-common-static-<ver>-<arch>.tgz` 404s on GitHub and packages.clickhouse.com. `-stable` tag + binaries appear only after CI promotion. Check `git ls-remote --tags` and expanded_assets before assuming the tgz path is downloadable.
-- When the exact artifact is absent, the tgz + `clickhouse install` + generic RCPC ldapr->ldar patch mechanics can still be validated by overriding `--build-arg VERSION=<newest released>` against the same Dockerfile.
-- At v27.1.1.1-new the upstream `docker/server/entrypoint.sh` grew to ~497 lines adding listen-all/password hardening (no version/tag/URL constants). It is a runtime script, not a build step, and remains optional; the repo copy still starts and passes /ping + SQL round-trip.
-- The aarch64.patch (patch_rcpc.py ELF scanner) is version-agnostic and needs no change across 27.1.x.
+- 上游把每月候选版先发布为 `v<ver>-new`（仅源码 zip/tar.gz），约在晋升 `-stable` 前 1-2 个月创建。此时 `git ls-remote --tags` 只有 `-new`；`releases/tag/v<ver>-stable` 返回 404；`releases/expanded_assets/v<ver>-new` 仅列 `.tar.gz`/`.zip`；GitHub 与 `packages.clickhouse.com` 上的 `clickhouse-common-static-<ver>-<arch>.tgz` 及 Docker Hub tag 全部 404，直到晋升后才出现。autopilot 的预发布过滤（`alpha;rc;candidate;beta;pre`）不匹配 `-new`，会误把未发布版本排进升级任务。生成前应确认 `v<ver>-stable` 存在（tag 页 200 且 tgz HEAD 200）再使用 `-stable` 下载路径。
+- ClickHouse 27.x 源码要求 Clang >= 22（`cmake/tools.cmake` 中 `CLANG_MINIMUM_VERSION 22`，且硬性要求 Clang）；openEuler 24.03-lts-sp4 仓库最高只有 clang 17 / llvm-toolset-18，源码回退在本基础镜像上不可行。任务时点为真实最新稳定版为 `26.11.20.21-stable`。
 <!-- /oe-app-note:auto -->
