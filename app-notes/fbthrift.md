@@ -23,3 +23,9 @@ app: fbthrift
 - getdeps 会按新 tag 自动更新 fizz/mvfst/wangle 等依赖的 commit（本次为 fizz dfe9c81、mvfst c79104c、wangle f970b05），无需手工改 Dockerfile 依赖。
 - 完整构建在本环境约 20 分钟（依赖 boost 1.83 编译占大头），构建成功后 `thrift1` 与 `libthrift*.a` 均在 `/usr/local/fbthrift` 下。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2026.12.14.00/24.03-lts-sp4 -->
+## 自动沉淀：2026.12.14.00 / 24.03-lts-sp4
+
+2026.12.14.00 起 fbthrift manifest 将 boost 列为直接依赖；实际仍由 getdeps 源码编译 boost 1.83（x86_64 完整构建约 39 分钟，含 folly/fizz/mvfst/wangle）。libaio manifest 已自带 subdir = libaio-0.3.113，旧内联 subdir 改写无需保留，aarch64.patch 只需 openEuler distro family 与跳过哈希校验两处；Dockerfile 需安装 patch 并用 patch -p1 一次性应用。产物在 /usr/local/fbthrift/bin/thrift1 与 lib64/libthrift*.a。
+<!-- /oe-app-note:auto -->
