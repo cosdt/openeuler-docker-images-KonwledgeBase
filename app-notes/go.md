@@ -16,3 +16,11 @@ app: go
 
 ## 验证
 - `go version`；tests/test.sh 存在时以其为准。
+
+<!-- oe-app-note:auto:1.1.12/24.03-lts-sp4 -->
+## 自动沉淀：1.1.12 / 24.03-lts-sp4
+
+- `dl.google.com/go/go1.1.12.*.tar.gz` 不存在（HTTP 404）；`source_url` 指向的 `github.com/json-iterator/go` v1.1.12 是可从源码构建的 Go 库，不是 Go 工具链版本。
+- openEuler 24.03-LTS-SP4 的 dnf 仓库自带 `golang` 1.24.2，可用 `dnf -y install --setopt=install_weak_deps=False golang` 安装，避免拉入 gcc/make 等弱依赖。
+- 用 dnf 安装 golang 后不要再执行旧的 `yum remove gcc glibc-devel ...`，否则会连带移除 Go 工具链导致 `go` 命令消失。
+<!-- /oe-app-note:auto -->
