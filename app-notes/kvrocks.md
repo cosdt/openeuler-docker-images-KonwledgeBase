@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:2.17.0/24.03-lts-sp4 -->
 ## 自动沉淀：2.17.0 / 24.03-lts-sp4
 
-kvrocks 2.17.0 CMake requires C++20 and GCC>=11; openEuler 24.03-lts-sp4 GCC 12.3 builds it unchanged with the existing `./x.py build --compiler=gcc -DENABLE_OPENSSL=ON -DPORTABLE=1 -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS=-latomic` flags. No new build/runtime dependencies are needed. Build completes quickly (~2 min on 16 cores).
+kvrocks 测试目录只允许 test.sh 和可选 test_helpers.sh；从 2.16.0 继承的 goss.yaml/goss_wait.yaml 会触发 tests.forbidden_control_asset，升级或新建版本时需确认已移除。
 <!-- /oe-app-note:auto -->
