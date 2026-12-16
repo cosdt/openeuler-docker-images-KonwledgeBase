@@ -37,3 +37,9 @@ generate_timeout_minutes: 180
 - Milvus v2.6.0 的 go.mod 已是 `go 1.24.4`，Go 必须显式装 1.24.4；1.24.2 会让 GOTOOLCHAIN 联网拉取，离线构建失败。
 - 官方 builder 与 scripts/install_deps.sh 使用 Go 1.24.4 / Rust 1.83 / Conan 1.64.1，预装 Rust 应直接对齐 1.83 以省去重复升级。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:3.0.8/24.03-lts-sp4 -->
+## 自动沉淀：3.0.8 / 24.03-lts-sp4
+
+Milvus v3.0.8 上游 Ubuntu builder 新增 lld，但源码与 CMake 均未引用，当前构建无需引入；go.mod 仍为 go 1.26.9，scripts/3rdparty_build.sh 中 openssl/libcurl 跳过补丁的首个锚点位置保持不变。
+<!-- /oe-app-note:auto -->
