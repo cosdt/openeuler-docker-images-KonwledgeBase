@@ -7,3 +7,9 @@
 - 运行期不应删除 /usr/local/bin 下的 bssl、protoc-*、protoc-gen-upb* 等（旧清理逻辑未覆盖，属既有行为且无害）；切勿删除 /usr/local/lib，示例为静态链接故可安全删除。
 - 若 dnf 阶段出现 repo.openeuler.org HTTP/2 stream 错误，属已知环境抖动，dnf 会自动重试，不需要改仓库配置。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:1.86.1/24.03-lts-sp4 -->
+## 自动沉淀：1.86.1 / 24.03-lts-sp4
+
+gRPC 版本自证可用上游 `include/grpcpp/version_info.h`：该文件在 v1.86.1 已提交，`GRPC_CPP_VERSION_STRING` 为纯语义版本（如 "1.86.1"，不含 git describe 后缀），且被 grpc++ 目标的 install 头文件列表覆盖，`make install` 后会落到 `/usr/local/include/grpcpp/version_info.h`；本应用在当前 Dockerfile 中把它拷到 `/usr/local/share/grpc/version_info.h` 供测试断言，sed 正则 `^#define GRPC_CPP_VERSION_STRING "\(.*\)"$` 可稳定匹配。
+<!-- /oe-app-note:auto -->
