@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:2.22.0/24.03-lts-sp4 -->
 ## 自动沉淀：2.22.0 / 24.03-lts-sp4
 
-TF Serving 2.22.0 的 WORKSPACE 将 @rules_ml_toolchain 声明迁移到 TensorFlow 2.22.0 的 workspace3.bzl（commit 2eddbc5...），但 hermetic 工具链外部仓库名仍为 llvm18_linux_aarch64 与 sysroot_linux_aarch64_glibc_2_27，third_party/libevent/BUILD 与 2.21.0 完全一致，因此 libevent-hermetic-toolchain.patch 无需修改且仍可用 patch -Np1 应用；上游 Dockerfile.devel 在 2.22.0 未变化，Bazel 仍为 7.4.1，无新增系统依赖。
+TF Serving 在未挂载任何模型时不会打开 8500/8501 端口，默认启动容器的 HEALTHCHECK 不能探测 REST 端口，否则运行期健康探针必然超时；应使用进程存活检查（entrypoint exec 后服务为 PID 1，可用 kill -0 1）。aarch64 源码构建首次加载需要拉取大量外部仓库（含 boost 递归 git submodule），偶发加载阶段网络失败时可在 Dockerfile 中对 bazel build 做有界重试并仅针对 loading/fetch/网络错误重试。
 <!-- /oe-app-note:auto -->
