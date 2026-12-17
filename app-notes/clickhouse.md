@@ -104,3 +104,9 @@ At v26.11.19.9-stable upstream docker/server/entrypoint.sh is no longer byte-ide
 
 At v26.11.21.36-stable the official common-static amd64/arm64 tgz artifacts remain available; upstream Dockerfile.ubuntu still uses the single-binary clickhouse install path, and docker/server/entrypoint.sh differs from the repo copy only by the optional raise_resource_limits() ulimit helper. No build-time changes were needed; full docker build with --network host took about 55s.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.11.22.26/24.03-lts-sp4 -->
+## 自动沉淀：26.11.22.26 / 24.03-lts-sp4
+
+At v26.11.22.26-stable the official clickhouse-common-static amd64/arm64 tgz artifacts remain available; single-binary tgz + inline RCPC ldapr patch via aarch64.patch and `clickhouse install` path needs no change. Full docker build --network host with --build-arg TARGETARCH=amd64 passed; runtime /ping -> Ok, SELECT version() -> 26.11.22.26.
+<!-- /oe-app-note:auto -->
