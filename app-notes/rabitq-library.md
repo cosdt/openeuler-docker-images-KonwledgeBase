@@ -9,3 +9,9 @@ RaBitQ-Library 是 C++ 头文件库（核心/FastScan 等为 header-only，位�
 
 For v0.10.0 the upstream tag `v0.10.0` points to commit 4631e87 (tag is only exposed via direct ref lookup, not obvious in a sorted tag listing). The C++ headers still live under `include/rabitqlib/` with the same top-level layout as 0.9.0, so the header-copy delivery is still valid. The manylinux wheel in install_candidates is the Python binding only and must not replace header delivery for this image.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:0.10.1/24.03-lts-sp4 -->
+## 自动沉淀：0.10.1 / 24.03-lts-sp4
+
+Upstream tag v0.10.1 (commit 68724b3) still ships header-only include/rabitqlib; dnf install git may take >2 minutes on first metadata fetch, allow generous timeout.
+<!-- /oe-app-note:auto -->
