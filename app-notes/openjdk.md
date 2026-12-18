@@ -63,3 +63,9 @@ openjdk 版本目录名用 '.' 分隔（如 28.25），而 java --version 运行
 
 `jdk-29+2` 是 annotated tag，GitHub archive URL 应使用 `git ls-remote --tags` 的 peeled commit（`^{}` 行）`2359686efa884fe20e1d0414d442252c1158811f`，不要用 tag 对象哈希。该版本 `make/conf/version-numbers.conf` 的 `DEFAULT_ACCEPTABLE_BOOT_VERSIONS="27 28 29"`，boot JDK 27 GA 仍可用；`--with-version-build=2 --with-version-pre=ea --without-version-opt` 加 spec.gmk 版本归一化后得到 `29-ea+2`。该版本 `early_access/jdk29/2` 已有 x64/aarch64 EA 二进制，但源码构建仍可稳定产出同版本，约 15–20 分钟。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:29.3/24.03-lts-sp4 -->
+## 自动沉淀：29.3 / 24.03-lts-sp4
+
+29.3 的 tag `jdk-29+3` 为 annotated tag，peeled commit 为 `5084c621c09dfcbaf8d1d8eda76f8c7588ad5f5d`；该 commit 的 `DEFAULT_ACCEPTABLE_BOOT_VERSIONS="27 28 29"`，可继续用 JDK 27 GA boot JDK。`download.java.net/java/early_access/jdk29/3` 已有 x64/aarch64 EA 二进制，但源码构建仍可稳定产出 `29-ea+3`；16 核下完整 `docker build` 约 6.5 分钟。
+<!-- /oe-app-note:auto -->
