@@ -15,3 +15,9 @@ opencode 1.x 之后 npm 包名迁移为 @opencode/cli-<platform>（安装脚本�
 
 2.6.3 仍使用 GitHub release 预编译 tarball，产物名保持 opencode-linux-{x64-baseline,arm64}.tar.gz，解压后为单二进制；openEuler 基础镜像安装 ca-certificates/curl/tar/gzip 即可，无需 nodejs/npm，且不要使用 dnf update。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2.6.4/24.03-lts-sp4 -->
+## 自动沉淀：2.6.4 / 24.03-lts-sp4
+
+opencode 2.6.x 在 openEuler 上应使用 GitHub release 的 glibc 版 tarball（opencode-linux-x64-baseline.tar.gz / opencode-linux-arm64.tar.gz），不要使用上游 Alpine Dockerfile 对应的 -musl 变体；两个 tarball 根目录均为单个 opencode 二进制，解压到 /usr/local/bin 即可，二进制仅依赖 glibc。
+<!-- /oe-app-note:auto -->
