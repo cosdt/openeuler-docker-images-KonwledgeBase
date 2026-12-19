@@ -19,3 +19,9 @@ app: eccodes
 
 ecCodes 2.x patch releases may only touch VERSION/definitions; verify with a recursive diff before changing build options. The top-level CMakeLists uses FetchContent to pull ecbuild 3.16.0 from GitHub at configure time, so `git` and network access are required during the builder stage (already installed). A full two-stage build succeeds on x86_64; no extra steps were needed beyond the pinned version.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2.51.0/24.03-lts-sp4 -->
+## 自动沉淀：2.51.0 / 24.03-lts-sp4
+
+2.51.0 将 CMake 最低版本要求提升到 3.18（openEuler 24.03-sp4 自带 cmake 3.31 满足），并新增 packages/ecpack_* 与 regsuite 子目录；原有 ENABLE_TESTS/EXAMPLES/FORTRAN/NETCDF/JPG/AEC 选项仍有效，未引入新依赖。
+<!-- /oe-app-note:auto -->
