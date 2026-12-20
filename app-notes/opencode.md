@@ -21,3 +21,9 @@ opencode 1.x 之后 npm 包名迁移为 @opencode/cli-<platform>（安装脚本�
 
 opencode 2.6.x 在 openEuler 上应使用 GitHub release 的 glibc 版 tarball（opencode-linux-x64-baseline.tar.gz / opencode-linux-arm64.tar.gz），不要使用上游 Alpine Dockerfile 对应的 -musl 变体；两个 tarball 根目录均为单个 opencode 二进制，解压到 /usr/local/bin 即可，二进制仅依赖 glibc。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2.6.6/24.03-lts-sp4 -->
+## 自动沉淀：2.6.6 / 24.03-lts-sp4
+
+已实测 2.6.6 的 x64-baseline tarball 解压后为单个 opencode 二进制，在 openEuler 24.03-lts-sp4 上直接运行正常；tarball ~130MB、解压后约 271MB，仅需基础 glibc，无需 nodejs/npm，且可用上游 SHA256SUMS 校验下载产物。
+<!-- /oe-app-note:auto -->
