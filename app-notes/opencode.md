@@ -25,5 +25,5 @@ opencode 2.6.x 在 openEuler 上应使用 GitHub release 的 glibc 版 tarball�
 <!-- oe-app-note:auto:2.6.6/24.03-lts-sp4 -->
 ## 自动沉淀：2.6.6 / 24.03-lts-sp4
 
-已实测 2.6.6 的 x64-baseline tarball 解压后为单个 opencode 二进制，在 openEuler 24.03-lts-sp4 上直接运行正常；tarball ~130MB、解压后约 271MB，仅需基础 glibc，无需 nodejs/npm，且可用上游 SHA256SUMS 校验下载产物。
+opencode 2.6.6 的 `--version` 输出格式为 `opencode v<version>`（带 "opencode v" 前缀），功能测试比较版本时需先剥离该前缀再做精确匹配。
 <!-- /oe-app-note:auto -->
