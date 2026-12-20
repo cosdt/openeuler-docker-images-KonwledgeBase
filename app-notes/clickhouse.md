@@ -110,3 +110,9 @@ At v26.11.21.36-stable the official common-static amd64/arm64 tgz artifacts rema
 
 At v26.11.22.26-stable the official clickhouse-common-static amd64/arm64 tgz artifacts remain available; single-binary tgz + inline RCPC ldapr patch via aarch64.patch and `clickhouse install` path needs no change. Full docker build --network host with --build-arg TARGETARCH=amd64 passed; runtime /ping -> Ok, SELECT version() -> 26.11.22.26.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.1.2964/24.03-lts-sp4 -->
+## 自动沉淀：26.12.1.2964 / 24.03-lts-sp4
+
+v26.12.1.2964-stable 仍提供 clickhouse-common-static 的 amd64/arm64 tgz（HTTP 200），单二进制 tgz + aarch64.patch 中 patch_rcpc.py + clickhouse install 路径无需改动；上游 Dockerfile.ubuntu 仍为单二进制安装且无新增构建预热，entrypoint.sh 仍可保持仓库现有版本（上游新增仅为可选的 ulimit/用户网络安全加固）。
+<!-- /oe-app-note:auto -->
