@@ -27,3 +27,9 @@ opencode 2.6.x 在 openEuler 上应使用 GitHub release 的 glibc 版 tarball�
 
 opencode 2.6.6 的 `--version` 输出格式为 `opencode v<version>`（带 "opencode v" 前缀），功能测试比较版本时需先剥离该前缀再做精确匹配。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2.6.7/24.03-lts-sp4 -->
+## 自动沉淀：2.6.7 / 24.03-lts-sp4
+
+当 GitHub Release 尚未发布目标 tag 制品时，可从固定 tag 源码构建：下载 Bun 1.4.4 对应架构压缩包，执行 `bun install --frozen-lockfile --ignore-scripts`，运行 `bun run --cwd packages/core fix-node-pty`，再在 `packages/cli` 下以 `OPENCODE_CHANNEL=latest OPENCODE_VERSION=<version> OPENCODE_TARGET=linux-x64-baseline|linux-arm64 bun run build -- --skip-web-ui --skip-install` 编译；产物路径为 `dist/cli-<target>/bin/opencode`。完整无缓存容器构建约 1 分钟，二进制仅依赖基础镜像已有 glibc。
+<!-- /oe-app-note:auto -->
