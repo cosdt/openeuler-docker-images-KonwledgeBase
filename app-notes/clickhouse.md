@@ -122,3 +122,9 @@ v26.12.1.2964-stable 仍提供 clickhouse-common-static 的 amd64/arm64 tgz（HT
 
 26.12.3.7-stable 官方 clickhouse-common-static 的 amd64/arm64 tgz 均可用（HTTP 200）；上游 Dockerfile.ubuntu 仍为单二进制安装且无新增构建预热，entrypoint.sh 仅新增可选的 ulimit 辅助函数，现有辅助文件无需改动。整份 docker build --network host 自检通过，clickhouse install 步骤约 8.5s。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.4.14/24.03-lts-sp4 -->
+## 自动沉淀：26.12.4.14 / 24.03-lts-sp4
+
+若失败运行仅有 aarch64 evidence 且 x86_64 无报告，可先查 runner 日志确认是否败在 Set up tooling / Enforce native runner preflight（exit 2 为 runner 资源或能力检查失败，非 Dockerfile 问题）。ClickHouse 安装 RUN 建议用 `${TARGETARCH:-$(uname -m)}` 推导 BUILDARCH（兼容不注入 TARGETARCH 的构建器），并给 curl 加 `--retry 3 --retry-delay 2` 抵御 GitHub release 瞬时下载失败。
+<!-- /oe-app-note:auto -->
