@@ -116,3 +116,9 @@ At v26.11.22.26-stable the official clickhouse-common-static amd64/arm64 tgz art
 
 v26.12.1.2964-stable 仍提供 clickhouse-common-static 的 amd64/arm64 tgz（HTTP 200），单二进制 tgz + aarch64.patch 中 patch_rcpc.py + clickhouse install 路径无需改动；上游 Dockerfile.ubuntu 仍为单二进制安装且无新增构建预热，entrypoint.sh 仍可保持仓库现有版本（上游新增仅为可选的 ulimit/用户网络安全加固）。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.3.7/24.03-lts-sp4 -->
+## 自动沉淀：26.12.3.7 / 24.03-lts-sp4
+
+26.12.3.7-stable 官方 clickhouse-common-static 的 amd64/arm64 tgz 均可用（HTTP 200）；上游 Dockerfile.ubuntu 仍为单二进制安装且无新增构建预热，entrypoint.sh 仅新增可选的 ulimit 辅助函数，现有辅助文件无需改动。整份 docker build --network host 自检通过，clickhouse install 步骤约 8.5s。
+<!-- /oe-app-note:auto -->
