@@ -9,5 +9,5 @@
 <!-- oe-app-note:auto:2.4.72/24.03-lts-sp4 -->
 ## 自动沉淀：2.4.72 / 24.03-lts-sp4
 
-httpd 2.4.72 无 ARM 源码级修改可提取：Dockerfile 内联 sed 仅修改安装后的 httpd.conf（运行时配置），不触及上游源码树，故 aarch64_patch 为 null。test_version 通过 `httpd -v` 输出中的 `Apache/2.4.72` 匹配，`/` 会被测试脚本拆分为独立 token，版本断言可稳定通过。
+httpd 2.4.72 由源码构建时需在 yum 依赖中显式安装 curl，不能依赖基础镜像预装；openEuler 24.03-LTS-SP4 仓库中的 httpd 版本低于 2.4.72，因此采用 archive.apache.org 源码包，并应校验 ARG VERSION 与固定 sha256 对应版本一致。
 <!-- /oe-app-note:auto -->
