@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:5.12.4/24.03-lts-sp4 -->
 ## 自动沉淀：5.12.4 / 24.03-lts-sp4
 
-3D Slicer v5.12.4（commit 4e21c19d8360242d88d6ca2490bf52400441b8e1）的 SuperBuild 要求 Python 3.12.10（Slicer_REQUIRED_PYTHON_VERSION），并锁定 cp312 的 numpy==2.4.6、scipy==1.17.1 wheel。openEuler 24.03-LTS-SP4 仓库（OS/everything/EPOL）只提供 python3 3.11.6，无 python3.12，因此不能启用 Slicer_USE_SYSTEM_python；这不是可修复的版本对齐项，需保留源码构建 Python。另该版本 SuperBuild 目录不存在 External_Qt.cmake，Qt 5.15 始终通过 find_package 使用系统包，显式设置 Slicer_USE_SYSTEM_QT=ON 即可。
+3dslicer 5.12.4 x86_64 full SuperBuild takes ~40 minutes on 16 cores / 30 GiB with CMAKE_BUILD_TYPE=None, -O0 -DNDEBUG and MEMORY_PER_JOB_MB=2048; single heaviest TU (Libs/vtkITK) peaks around 4.8 GiB RSS. System Qt 5.15.10 from openEuler satisfies all required modules; explicit Slicer_USE_SYSTEM_QT=ON is safe and should live in build-Slicer.sh rather than being applied via Dockerfile sed. Release version string from the pinned tag is 5.12.4-YYYY-MM-DD (date suffix), so exact-version checks must allow the optional date. tests/test.sh version and core NRRD+ThresholdScalarVolume CLI pipeline both pass within the 180s limit.
 <!-- /oe-app-note:auto -->
