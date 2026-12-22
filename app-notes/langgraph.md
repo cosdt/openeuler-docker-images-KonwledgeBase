@@ -27,3 +27,9 @@ langgraph 1.3.4 仍为纯 Python 包，pip 从 PyPI 解析依赖即可完成安�
 
 langgraph 1.3.5 still ships pure Python wheel; dependency lower bound langgraph-prebuilt raised to >=1.2.0 (resolves 1.2.0), rest unchanged; pip resolution from pypi.org works directly on x86_64.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:1.3.6/24.03-lts-sp4 -->
+## 自动沉淀：1.3.6 / 24.03-lts-sp4
+
+langgraph 1.3.6 仍发布纯 Python wheel（py3-none-any），在 x86_64 上通过 pypi.org 解析到 langchain-core 1.9.6、langgraph-checkpoint 4.4.2、langgraph-prebuilt 1.2.0、langgraph-sdk 0.4.17，无需架构相关补丁或额外系统依赖。
+<!-- /oe-app-note:auto -->
