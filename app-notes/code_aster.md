@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:832565d/24.03-lts-sp4 -->
 ## 自动沉淀：832565d / 24.03-lts-sp4
 
-832565d 固定提交的 bibpyt/pkginfo.py 不存在，需通过 patch 新增；其 wscript 会在 configure 时读取该文件，内容需为 7 元组且日期格式为 dd/mm/yyyy（本提交提交日期 2017-05-01）。
+openEuler 24.03-lts-sp4 上 tests/test.sh 要求 python2 精确为 Python 2.7.18；Dockerfile 先尝试 dnf 安装 python2/python2-devel，仓库缺失或版本不匹配时再源码构建，查询日志位于 /var/log/code_aster-python2-dnf-query.log。
 <!-- /oe-app-note:auto -->
