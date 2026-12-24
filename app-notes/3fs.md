@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:aa790ac/24.03-lts-sp4 -->
 ## 自动沉淀：aa790ac / 24.03-lts-sp4
 
-aa790ac 的 x86_64 分支当前仍用仓库未固定版本的 rust/cargo，与 aarch64 的 rustup 1.100.1 不一致；修复时统一为 rustup 1.100.1，并保留按 `uname -m` 适配 clang compiler-rt 符号链接的逻辑。
+- 3fs aa790ac 的 `mgmtd_main --release_version` 在加载配置前即输出 `Version` 与 `Hash: <40位 commit sha>`，可在无启动配置时用于核对构建嵌入的提交哈希。
 <!-- /oe-app-note:auto -->
