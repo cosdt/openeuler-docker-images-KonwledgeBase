@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:832565d/24.03-lts-sp4 -->
 ## 自动沉淀：832565d / 24.03-lts-sp4
 
-openEuler 24.03-lts-sp4 上 tests/test.sh 要求 python2 精确为 Python 2.7.18；Dockerfile 先尝试 dnf 安装 python2/python2-devel，仓库缺失或版本不匹配时再源码构建，查询日志位于 /var/log/code_aster-python2-dnf-query.log。
+Code_Aster 使用 waf 构建时不应容忍 `./waf install -p` 失败；安装后应校验 `/usr/local/bin/aster` 可执行并运行 `aster --version`。仓库内 `aarch64.patch` 实际为 `--disable-metis` 通用构建修复与 pkginfo 补充，与架构无关，双架构均需应用。
 <!-- /oe-app-note:auto -->
