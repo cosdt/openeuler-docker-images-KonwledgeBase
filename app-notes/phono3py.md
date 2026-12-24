@@ -9,3 +9,9 @@ phono3py 4.13.0 is pure Python (setuptools + setuptools-scm) and pip install doe
 
 phono3py 4.14.0 的 pyproject.toml 相对 4.13.0 仅改动 phonopy 依赖区间，phonors>=0.9.0、requires-python>=3.11、build-system 均未变；无上游官方 Dockerfile。openEuler 仓库的 setuptools 为 68.0.0 低于 pyproject 要求的 >=77，但 pip 使用 PEP 517 隔离构建会自动下载满足版本的 setuptools，无需额外安装。4.14.0 没有 --version CLI 参数，版本应通过 `python3 -c "import phono3py; print(phono3py.__version__)"` 获取。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:4.15.0/24.03-lts-sp4 -->
+## 自动沉淀：4.15.0 / 24.03-lts-sp4
+
+4.15.0 相对 4.14.0 仅调整依赖区间（phonopy>=4.15.0,<4.16.0、phonors>=0.9.1），pyproject 无 cmake.verbose 键，旧 sed 仍为无害 no-op；pip 隔离构建会从源码打出 phono3py-4.15.0 wheel，x86_64 上 phonors 0.9.1 提供 manylinux wheel，aarch64 亦有对应 wheel。
+<!-- /oe-app-note:auto -->
