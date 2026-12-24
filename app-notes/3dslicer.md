@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:5.12.4/24.03-lts-sp4 -->
 ## 自动沉淀：5.12.4 / 24.03-lts-sp4
 
-3dslicer v5.12.4（commit 4e21c19d8360242d88d6ca2490bf52400441b8e1）构建时，Slicer SuperBuild 中 dcmqi==0.4.0 使用 --require-hashes，且上游只列出 macOS arm64/x86_64、manylinux x86_64、win_amd64 wheel，没有 aarch64 Linux wheel；aarch64 会回退到 dcmqi-0.4.0.tar.gz，因此必须在 SuperBuild/External_python-dicom-requirements.cmake 中补充其 sdist 哈希 sha256:d93c819e79801ca8c2b481b95f3a0023e45c3a82d568321bd3eac9abd17fb4d9。同一 patch 中 External_curl.cmake 的 HAVE_LIBIDN2->USE_LIBIDN2 是通用 cURL CMake 选项修正，与 ARM 无因果关系。
+Slicer v5.12.4 源码默认要求 Python 3.12.10，但 openEuler 24.03-LTS-SP4 的 dnf 仓库仅有 python3 3.11.6；按运行时包策略改用系统 Python 时需同时传入 -DSlicer_USE_SYSTEM_python=ON 和 -DSlicer_REQUIRED_PYTHON_VERSION=3.11.6，并预装 Slicer SuperBuild 在 system-python 模式下检查的 Python 模块（含 nose、packaging、pyparsing、pydicom、highdicom、PIL、dicomweb_client、requests 及其 chardet 依赖等）；上游 cmake 变量名是小写 python。
 <!-- /oe-app-note:auto -->
