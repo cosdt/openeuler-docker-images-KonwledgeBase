@@ -140,3 +140,9 @@ At v26.12.5.12-stable both amd64/arm64 clickhouse-common-static tgz remain avail
 
 v26.12.6.9-stable 官方 clickhouse-common-static 的 amd64/arm64 tgz 均可用（HTTP 200），单二进制 tgz + aarch64.patch RCPC 修复 + clickhouse install 路径无需改动；上游 Dockerfile.ubuntu 仍为单二进制安装且无新增预热。x86_64 容器逐条重放一次通过，/ping -> Ok，SELECT version() -> 26.12.6.9。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.7.8/24.03-lts-sp4 -->
+## 自动沉淀：26.12.7.8 / 24.03-lts-sp4
+
+At v26.12.7.8-stable both amd64/arm64 clickhouse-common-static tgz remain available. Upstream docker/server/entrypoint.sh now adds optional runtime password/network listen hardening; the existing entrypoint remains compatible and no build step is needed. In this runner the base image's dnf metadata download from repo.openeuler.org stalled on large EPOL/debuginfo/source metadata during replay; disabling unused repos for the package-install verification step worked, while the Dockerfile itself needs no change.
+<!-- /oe-app-note:auto -->
