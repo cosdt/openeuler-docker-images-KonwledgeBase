@@ -134,3 +134,9 @@ v26.12.1.2964-stable 仍提供 clickhouse-common-static 的 amd64/arm64 tgz（HT
 
 At v26.12.5.12-stable both amd64/arm64 clickhouse-common-static tgz remain available; single-binary tgz + aarch64.patch RCPC ldapr patch + clickhouse install path still valid, no new upstream build steps. Manual replay on x86_64: yum install ~35s, 221MB tgz download ~6s, install ~few s; /ping Ok and SELECT version() -> 26.12.5.12.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.6.9/24.03-lts-sp4 -->
+## 自动沉淀：26.12.6.9 / 24.03-lts-sp4
+
+v26.12.6.9-stable 官方 clickhouse-common-static 的 amd64/arm64 tgz 均可用（HTTP 200），单二进制 tgz + aarch64.patch RCPC 修复 + clickhouse install 路径无需改动；上游 Dockerfile.ubuntu 仍为单二进制安装且无新增预热。x86_64 容器逐条重放一次通过，/ping -> Ok，SELECT version() -> 26.12.6.9。
+<!-- /oe-app-note:auto -->
