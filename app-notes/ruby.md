@@ -16,3 +16,9 @@ app: ruby
 
 ## 验证
 - `ruby -v` / `gem -v`；tests/test.sh 存在时以其为准。
+
+<!-- oe-app-note:auto:4.1.0/24.03-lts-sp4 -->
+## 自动沉淀：4.1.0 / 24.03-lts-sp4
+
+Ruby 4.1.0 tarball (cache.ruby-lang.org/pub/ruby/4.1/) builds cleanly with the existing openEuler 24.03-lts-sp4 dependency set and OpenSSL 3.5.6; configure/make/install takes ~90s on x86_64. Only the Windows-only win32ole bundled gem is skipped, which is expected.
+<!-- /oe-app-note:auto -->
