@@ -1,7 +1,5 @@
 <!-- oe-app-note:auto:832565d/24.03-lts-sp4 -->
 ## 自动沉淀：832565d / 24.03-lts-sp4
 
-- code_aster 832565d 用 `./waf install -p --prefix=/usr/local` 安装时，`aster_pkginfo.py` 位于 `/usr/local/lib*/aster/`（取决于 lib/lib64），其 `version_info.parentid` 即固定提交号；可用 `python2` 或内嵌 `aster -c` 导入该模块并导入 `aster` 做构建期冒烟检查。
-- 内嵌可执行文件 `/usr/local/bin/aster --version` 实际调用 `Py_Main`，只输出 Python 版本，不能作为 Code_Aster 安装成功的证据。
-- openEuler 24.03-lts-sp4 的 dnf 若提供 python2，不应以精确版本号 2.7.18 作为使用门槛，仅在仓库完全缺失 python2 时源码编译。
+code_aster 832565d 源码编译的 Python 2.7.18 自带 ensurepip（内置 pip 19.2.3），可用 `python2 -m ensurepip` 引导后升级到固定 `pip==20.3.4` 再安装 `numpy==1.16.6`，避免依赖内容可变的 `https://bootstrap.pypa.io/pip/2.7/get-pip.py`；使用 dnf python2 时可用 `dnf install python2-pip` 兜底。判断 python2 是否可用应先 `dnf list --available` 检查仓库，仓库存在但安装失败应直接中止构建而非回退源码编译。
 <!-- /oe-app-note:auto -->
