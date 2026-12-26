@@ -41,5 +41,5 @@ generate_timeout_minutes: 180
 <!-- oe-app-note:auto:3.0.8/24.03-lts-sp4 -->
 ## 自动沉淀：3.0.8 / 24.03-lts-sp4
 
-Milvus 3.0.8 的 milvus-storage Rust bridge 在 CMake 中强制 Rust_TOOLCHAIN=1.94.1，toolchain 需直接安装 Rust 1.94.1；conanfile 已移除 milvus-common 包，改由 thirdparty/milvus-common 通过 FetchContent 从固定 commit 源码构建；CMake 3.26.5 仍可完成全量构建。x86_64 容器重放实测 make build-3rdparty 约 66 分钟、make install 约 30 分钟（BUILD_JOBS=8）。
+Milvus 3.0.8 的 CMake 会在 configure 阶段通过 FetchContent 从 GitHub 拉取 milvus-common（固定 commit）和 milvus-storage，构建容器必须能访问 GitHub；上游 Ubuntu builder 新增了 lld，但 3.0.8 的 CMake/脚本未使用 lld，openEuler 上不安装也可完整构建；旧版对 scripts/3rdparty_build.sh 跳过 conan openssl/libcurl 的补丁在 3.0.8 中仍能匹配（位于 hook_fix_shared_lib_env.py 的 pre_build 循环）。
 <!-- /oe-app-note:auto -->
