@@ -41,5 +41,5 @@ generate_timeout_minutes: 180
 <!-- oe-app-note:auto:3.0.8/24.03-lts-sp4 -->
 ## 自动沉淀：3.0.8 / 24.03-lts-sp4
 
-Milvus 3.0.8 的 CMake 会在 configure 阶段通过 FetchContent 从 GitHub 拉取 milvus-common（固定 commit）和 milvus-storage，构建容器必须能访问 GitHub；上游 Ubuntu builder 新增了 lld，但 3.0.8 的 CMake/脚本未使用 lld，openEuler 上不安装也可完整构建；旧版对 scripts/3rdparty_build.sh 跳过 conan openssl/libcurl 的补丁在 3.0.8 中仍能匹配（位于 hook_fix_shared_lib_env.py 的 pre_build 循环）。
+aarch64 builder 可能无法连接 cmake.org:443（连接超时），但可访问 GitHub。CMake 二进制包可改用官方 GitHub Release 资产：https://github.com/Kitware/CMake/releases/download/v${CMAKE_VERSION}/cmake-${CMAKE_VERSION}-linux-${arch}.tar.gz，目录结构与 cmake.org 完全一致（cmake-<ver>-linux-<arch>/），静态链接特性不变。
 <!-- /oe-app-note:auto -->
