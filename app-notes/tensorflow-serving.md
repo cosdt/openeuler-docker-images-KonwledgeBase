@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:2.22.0/24.03-lts-sp4 -->
 ## 自动沉淀：2.22.0 / 24.03-lts-sp4
 
-TF Serving 在未挂载任何模型时不会打开 8500/8501 端口，默认启动容器的 HEALTHCHECK 不能探测 REST 端口，否则运行期健康探针必然超时；应使用进程存活检查（entrypoint exec 后服务为 PID 1，可用 kill -0 1）。aarch64 源码构建首次加载需要拉取大量外部仓库（含 boost 递归 git submodule），偶发加载阶段网络失败时可在 Dockerfile 中对 bazel build 做有界重试并仅针对 loading/fetch/网络错误重试。
+上游 tensorflow/serving 的 Dockerfile.devel 仍固定 Bazel 7.4.1，而 TensorFlow 的 .bazelversion 为 7.7.0；serving WORKSPACE 仅 versions.check("7.4.1")，保持 7.4.1 可构建。新版本 rules_ml_toolchain 改由 TensorFlow workspace3 固定（2eddbc...），但仍提供 llvm18_linux_aarch64、sysroot_linux_aarch64_glibc_2_27 和 @rules_ml_toolchain//cc:linux_aarch64_linux_aarch64，现有 libevent-hermetic-toolchain.patch 可直接沿用。x86_64 预编译 deb 地址与产物名未变，仍为 tensorflow-model-server_${VERSION}_all.deb。
 <!-- /oe-app-note:auto -->
