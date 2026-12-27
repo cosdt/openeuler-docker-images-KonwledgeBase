@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:832565d/24.03-lts-sp4 -->
 ## 自动沉淀：832565d / 24.03-lts-sp4
 
-code_aster 832565d 源码编译的 Python 2.7.18 自带 ensurepip（内置 pip 19.2.3），可用 `python2 -m ensurepip` 引导后升级到固定 `pip==20.3.4` 再安装 `numpy==1.16.6`，避免依赖内容可变的 `https://bootstrap.pypa.io/pip/2.7/get-pip.py`；使用 dnf python2 时可用 `dnf install python2-pip` 兜底。判断 python2 是否可用应先 `dnf list --available` 检查仓库，仓库存在但安装失败应直接中止构建而非回退源码编译。
+code_aster 在 24.03-lts-sp4 上若 dnf 提供 python2 但不是 Python 2.7.18，tests/test.sh 的 test_python27 会失败，需在 Dockerfile 中校验版本并回退源码编译 2.7.18。aarch64.patch 新增的 bibpyt/pkginfo.py 将 parentid 写死为 commit，Dockerfile 不应把该值当作上游构建产物断言。
 <!-- /oe-app-note:auto -->
