@@ -15,3 +15,9 @@ For v0.10.0 the upstream tag `v0.10.0` points to commit 4631e87 (tag is only exp
 
 Upstream tag v0.10.1 (commit 68724b3) still ships header-only include/rabitqlib; dnf install git may take >2 minutes on first metadata fetch, allow generous timeout.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:0.11.0/24.03-lts-sp4 -->
+## 自动沉淀：0.11.0 / 24.03-lts-sp4
+
+v0.11.0 tag resolves to commit cf4dc61; include/rabitqlib layout is unchanged (new index/ivf_ssd_index.hpp and vendored third/ are still under include/). The Dockerfile remains a git clone + checkout + cp -r include delivery, no ARM-specific source patch needed.
+<!-- /oe-app-note:auto -->
