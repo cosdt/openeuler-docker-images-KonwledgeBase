@@ -146,3 +146,9 @@ v26.12.6.9-stable 官方 clickhouse-common-static 的 amd64/arm64 tgz 均可用�
 
 At v26.12.7.8-stable both amd64/arm64 clickhouse-common-static tgz remain available. Upstream docker/server/entrypoint.sh now adds optional runtime password/network listen hardening; the existing entrypoint remains compatible and no build step is needed. In this runner the base image's dnf metadata download from repo.openeuler.org stalled on large EPOL/debuginfo/source metadata during replay; disabling unused repos for the package-install verification step worked, while the Dockerfile itself needs no change.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.9.19/24.03-lts-sp4 -->
+## 自动沉淀：26.12.9.19 / 24.03-lts-sp4
+
+At v26.12.9.19-stable the official clickhouse-common-static amd64/arm64 tgz remain available and upstream Dockerfile.ubuntu still uses the single-binary clickhouse install path with no new build preheat. Upstream docker/server/entrypoint.sh now adds further optional runtime user/network hardening; the existing repo entrypoint remains compatible and carries no version/tag/URL constants. x86_64 replay and full docker build --network host --build-arg TARGETARCH=amd64 passed; /ping -> Ok, SELECT version() -> 26.12.9.19.
+<!-- /oe-app-note:auto -->
