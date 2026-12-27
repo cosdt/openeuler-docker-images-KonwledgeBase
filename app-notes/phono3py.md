@@ -15,3 +15,9 @@ phono3py 4.14.0 的 pyproject.toml 相对 4.13.0 仅改动 phonopy 依赖区间�
 
 4.15.0 相对 4.14.0 仅调整依赖区间（phonopy>=4.15.0,<4.16.0、phonors>=0.9.1），pyproject 无 cmake.verbose 键，旧 sed 仍为无害 no-op；pip 隔离构建会从源码打出 phono3py-4.15.0 wheel，x86_64 上 phonors 0.9.1 提供 manylinux wheel，aarch64 亦有对应 wheel。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:4.16.0/24.03-lts-sp4 -->
+## 自动沉淀：4.16.0 / 24.03-lts-sp4
+
+phono3py 4.16.0 pyproject 依赖区间变为 phonopy>=4.16.0,<4.17.0 与 phonors>=0.10.0,<0.11；phonors 0.10.0 在 PyPI 提供 manylinux2014 aarch64 与 x86_64 wheel，无需架构分支；phonors 模块无 __version__ 属性，版本查询用 importlib.metadata 或 pip show。
+<!-- /oe-app-note:auto -->
