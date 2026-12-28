@@ -152,3 +152,9 @@ At v26.12.7.8-stable both amd64/arm64 clickhouse-common-static tgz remain availa
 
 At v26.12.9.19-stable the official clickhouse-common-static amd64/arm64 tgz remain available and upstream Dockerfile.ubuntu still uses the single-binary clickhouse install path with no new build preheat. Upstream docker/server/entrypoint.sh now adds further optional runtime user/network hardening; the existing repo entrypoint remains compatible and carries no version/tag/URL constants. x86_64 replay and full docker build --network host --build-arg TARGETARCH=amd64 passed; /ping -> Ok, SELECT version() -> 26.12.9.19.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:26.12.10.4/24.03-lts-sp4 -->
+## 自动沉淀：26.12.10.4 / 24.03-lts-sp4
+
+At v26.12.10.4-stable official common-static amd64/arm64 tgz remain available (HTTP 200), upstream Dockerfile.ubuntu still uses single-binary install with no new build preheat, and existing aarch64.patch/config.xml/entrypoint.sh need no changes.
+<!-- /oe-app-note:auto -->
