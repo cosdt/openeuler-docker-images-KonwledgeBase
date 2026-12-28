@@ -31,3 +31,10 @@ folly 升级经验（新增）：
 - 该版本继续不安装 `liburing-devel`（SP4 liburing 2.4 不满足 ZCRX API），folly 自动关闭 io_uring 集成。
 - CMakeLists 的变动集中在测试目录重组（`logging/testing`、`synchronization/testing`、`folly_lang_pointer`/`folly_range` 新目标），`-DBUILD_TESTS=OFF` 下不影响构建。后续升级可优先比对 `cmake/folly-deps.cmake` 的 `find_package` 版本约束。
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2026.12.28.00/24.03-lts-sp4 -->
+## 自动沉淀：2026.12.28.00 / 24.03-lts-sp4
+
+- 2026.12.28.00 起 `CMakeLists.txt` 引入 `include(GNUInstallDirs)`，默认安装库目录由 `/usr/local/lib` 变为 `/usr/local/lib64`，`libfolly.pc` 也位于 `/usr/local/lib64/pkgconfig`；功能测试已兼容 `lib`/`lib64`。
+- 该版本仅调整 `folly-deps.cmake` 的 libatomic 检测作用域（`cmake_push_check_state`/`cmake_pop_check_state`）及安装目标目录，无新增依赖；继续不安装 `liburing-devel`。
+<!-- /oe-app-note:auto -->
