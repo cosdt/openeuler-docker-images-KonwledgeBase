@@ -33,3 +33,9 @@ opencode 2.6.6 的 `--version` 输出格式为 `opencode v<version>`（带 "open
 
 opencode 2.6.x CLI `--version` prints `opencode v<version>`; functional tests should strip optional `opencode ` and `v` prefixes before exact comparison. Also `opencode serve` on 2.6.x requires `OPENCODE_SERVER_PASSWORD` and basic auth (`-u opencode:<password>`) with session API at `/api/session`; default Docker bridge DNS may be unavailable in some runners, so local build verification can use `--network host`.
 <!-- /oe-app-note:auto -->
+
+<!-- oe-app-note:auto:2.7.0/24.03-lts-sp4 -->
+## 自动沉淀：2.7.0 / 24.03-lts-sp4
+
+2.7.0 上游仓库根目录已无 Dockerfile，官方 Dockerfile 位于 packages/cli/Dockerfile，采用 CI 预编译二进制；openEuler 镜像应直接使用 GitHub release 的 glibc 变体 opencode-linux-{x64-baseline,arm64}.tar.gz，无需 Bun 源码构建。release 包根目录为单个 opencode 二进制（约 262MB），双架构均可用。
+<!-- /oe-app-note:auto -->
