@@ -10,11 +10,5 @@
 <!-- oe-app-note:auto:2.13.2/24.03-lts-sp4 -->
 ## 自动沉淀：2.13.2 / 24.03-lts-sp4
 
-- netdata 的 GitHub tag 可能先于 release 发布：v2.13.2 tag 存在但 `/releases/expanded_assets/v2.13.2` 只有 Source code，没有 `netdata-{x86_64,aarch64}-v*.gz.run`，此时需改为源码构建。
-- 源码构建不要用 GitHub archive tarball：它不含 submodule 内容（`src/aclk/aclk-schemas`、`src/collectors/debugfs.plugin/libsensors/vendored`），会导致 CMake 找不到 `vendored/lib/access.c`；改用 `git clone --depth 1 --branch v<ver> --recurse-submodules --shallow-submodules`。
-- 源码构建需 `cmake make gcc gcc-c++ pkgconfig git patch flex bison` 以及 libcurl/zlib/libuuid/openssl/pcre2/libuv/json-c/libyaml/lz4/libzstd/libmnl/systemd/elfutils/snappy/brotli 的 devel 包。
-- openEuler 24.03 的 `protobuf-devel-25.1` 打包损坏（引用不存在的 `/usr/lib64/libprotobuf-lite.so.25.1.0`），不要加 `--use-system-protobuf`，用默认 bundled protobuf/abseil。
-- netdata 2.13.x 的 `src/go/go.mod` 要求 go 1.27，openEuler 仓库只有 1.24；installer 会自动下载 Go 1.27.3 到 `/usr/local/go`，构建完成后可删除。x86_64 16 核源码完整构建安装约 7 分钟。
-- 源码 installer 用 `--install-prefix /opt` 装到 `/opt/netdata/usr/sbin/netdata`（不是静态包的 `bin/netdata`），可建 `ln -s ../usr/sbin/netdata /opt/netdata/bin/netdata` 保持旧 CMD 路径兼容。
-- 建议禁用 `--disable-plugin-dem --disable-plugin-otel --disable-plugin-netflow --disable-plugin-ibm --disable-plugin-statsd --disable-ebpf` 以避开 DEM runtime/Rust/非必需 Go 组件；go.d.plugin 仍可正常构建。
+源码构建时 netdata 的 CMake 固定以 GOPROXY=https://proxy.golang.org,direct 调用 Go；在并行下载 Go 模块时可能触发 HTTP/2 `stream error ... INTERNAL_ERROR` 导致 go.d.plugin 构建失败。可在 installer 执行环境中加入 `GODEBUG=http2client=0` 强制模块下载走 HTTP/1.1，无需更换代理源。
 <!-- /oe-app-note:auto -->
