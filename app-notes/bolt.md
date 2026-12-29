@@ -1,5 +1,5 @@
 <!-- oe-app-note:auto:44e6746/24.03-lts-sp4 -->
 ## 自动沉淀：44e6746 / 24.03-lts-sp4
 
-44e6746 upstream CI uses Clang 22, but GCC 12.3.1 with C++23 setting still compiles bolt and all 57 Conan dependencies from source. The new install-bolt-deps.sh clones bytedance/conan-center-index at main and uses a local-recipes-index remote; `make release` builds llvm-core/19.1.7-bolt, arrow/15.0.1-oss, folly, thrift and paimon-cpp and auto-limits NUM_THREADS to min(cores, RAM/4)=7 on 16 cores/29GB (~45 min). No source patch was needed.
+构建 boost 1.85（Conan 从源码构建）需要头文件 quadmath.h，openEuler 上需在 dnf 依赖中加入 `libquadmath-devel`。容器内清华 PyPI 镜像可能返回 HTTP 403，`pip install conan` 建议直接用默认索引。x86_64 上 `make release` 在当前 runner 约需 60 分钟以上，Conan 依赖与 bolt 本体均从源码编译通过。
 <!-- /oe-app-note:auto -->
