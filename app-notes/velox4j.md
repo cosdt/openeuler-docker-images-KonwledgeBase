@@ -8,3 +8,10 @@
 - Velox 依赖构建中 s2geometry 可能报 `Could not find absl vlog module`；在 CMake 参数中增加 `absl_SOURCE=BUNDLED` 可绕过该依赖查找失败。
 - 若 `Replay Dockerfile` 阶段的 `phase1-replay` 进程被强杀（exit 137），后续诊断补丁步骤还可能因为 `phase1-replay` 已创建 staging commit 而误报 `existing workspace HEAD does not match the declared base SHA`；排查根因时应优先查看 `Replay Dockerfile` 步骤的实际退出码和日志。
 <!-- /oe-app-note:auto -->
+
+## 构建资源与并发（补充）
+
+- Agent 生成或修改 Dockerfile 时必须根据构建机器的实际可用资源（`nproc`、`/proc/meminfo` 的 `MemAvailable`、cgroup 内存上限）动态计算编译并发度，不要硬编码 `-j16` 或沿用上游 `NUM_THREADS=$(nproc)`。
+- 按每个编译并发至少 2–4 GiB 内存预算估算，例如 `jobs = min(cpu, max(1, mem_gib / 4), 4)`；16 GiB 以下机器建议降到 1–2，避免 Velox C++ 编译 OOM 导致 Runner 失联。
+- 并发限制必须覆盖 `cmake --build`、`make`、`ninja` 以及上游 `build.sh` 的 `NUM_THREADS` 变量。
+- 若 Replay 阶段出现 `exit 137`、Runner offline 或 SSH 无响应，优先降低编译并发后重试，而不是原样重跑。
